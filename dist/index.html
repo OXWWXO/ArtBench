@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="把参考图、提示词和 AI 作品放在同一个图像实验室：手动导入，匿名评分，生成自己的对照报告。">
+  <title>ArtBench · 生图评测室</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%236546de'/%3E%3Cpath d='m7 29 11-20h6L13 29zm13 0 7-13 7 13z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./library.css">
+  <link rel="stylesheet" href="./blind.css">
+  <link rel="stylesheet" href="./compare.css">
+  <link rel="stylesheet" href="./report.css">
+</head>
+<body>
+<a href="#content" class="ab-skip">跳到主要内容</a>
+<div class="ab-layout">
+  <aside class="ab-rail" aria-label="工作站导航">
+    <a class="ab-brand" href="#overview" aria-label="ArtBench 实验总览">
+      <svg class="ab-logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#6546de"/><path d="M8 33 20 10h7L15 33z" fill="#fff"/><path d="m24 33 7-13h6v13z" fill="#ffc857"/><circle cx="34" cy="13" r="4" fill="#55dec3"/></svg>
+      <span><strong>ArtBench<span>.</span></strong><small>图像评测工作室</small></span>
+    </a>
+    <div class="ab-rail-body">
+      <div class="ab-nav-label"><span>WORKSPACE</span><i></i></div>
+      <nav class="ab-nav" id="ab-nav"></nav>
+    </div>
+    <div class="ab-rail-foot">
+      <button id="ab-tools" type="button" class="ab-utility"><span data-icon="archive"></span>备份与管理</button>
+      <div class="ab-footline"><span class="ab-status-dot"></span><span id="ab-storage">连接本地存储…</span><small>V1.0</small></div>
+    </div>
+  </aside>
+  <div class="ab-workspace">
+    <header class="ab-top">
+      <div class="ab-crumb"><span data-icon="switch"></span><span>工作空间</span><i>/</i><strong id="ab-current">实验总览</strong></div>
+      <div class="ab-project-control"><label for="ab-project">当前实验</label><select id="ab-project" aria-label="切换当前实验"><option value="">尚无实验</option></select><button id="ab-add" aria-label="新建实验" title="新建实验" type="button"><span data-icon="plus"></span></button></div>
+    </header>
+    <div id="ab-warning" hidden role="status"></div>
+    <main id="content" class="ab-content" tabindex="-1"><p>正在准备工作空间…</p></main>
+    <footer class="ab-pagefoot"><span>ARTBENCH</span> / 个人图像评测工作室 <span class="ab-footright">PRIVATE BY DESIGN</span></footer>
+  </div>
+</div>
+<dialog class="ab-dialog" id="ab-dialog" aria-labelledby="ab-dialog-title"><div id="ab-dialog-inner"></div></dialog>
+<input type="file" id="ab-backup-file" accept="application/json,.json" hidden>
+<div class="ab-toast" id="ab-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<template id="ab-proof">
+<svg viewBox="0 0 490 324" role="img" aria-label="装饰图：彩色设计调色板与几何图形" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+   <filter id="ab-card-shadow" x="-25%" y="-25%" width="160%" height="160%"><feDropShadow dx="1" dy="10" stdDeviation="11" flood-color="#41327d" flood-opacity=".13"/></filter>
+   <clipPath id="ab-shape-cut"><rect x="9" y="9" width="164" height="174" rx="10"/></clipPath>
+   <clipPath id="ab-blue-cut"><rect x="9" y="9" width="133" height="144" rx="10"/></clipPath>
+   <clipPath id="ab-pink-cut"><rect x="9" y="9" width="122" height="132" rx="10"/></clipPath>
+   <pattern id="ab-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#8b6fe8" stroke-width=".7" opacity=".45"/></pattern>
+ </defs>
+ <!-- Color studies, not actual evaluation results. -->
+ <circle cx="248" cy="162" r="146" fill="#e0d9ff"/>
+ <circle cx="248" cy="162" r="144" fill="none" stroke="#b6a7ef" stroke-dasharray="3 7"/>
+ <path d="M27 106h20m-10-10v20M424 211h15m-7.5-7.5v15" stroke="#9c85eb" stroke-width="1.6" stroke-linecap="round"/>
+ <circle cx="392" cy="48" r="6" fill="#ffc857"/>
+ <circle cx="55" cy="224" r="5" fill="#ff738a"/>
+ <g filter="url(#ab-card-shadow)" transform="translate(59 48) rotate(-13 75 80)">
+   <rect width="151" height="179" rx="15" fill="#fff"/>
+   <g clip-path="url(#ab-blue-cut)">
+     <rect x="9" y="9" width="133" height="144" fill="#65b8fa"/>
+     <circle cx="76" cy="81" r="61" fill="#3766ef"/>
+     <path d="M9 153 84 25 142 153Z" fill="#5bdfc4"/>
+     <circle cx="112" cy="34" r="22" fill="#ffdf68"/>
+     <path d="M76 23v110M22 81h108" fill="none" stroke="#fff" stroke-opacity=".72" stroke-dasharray="2 4"/>
+   </g>
+   <text x="11" y="168" font-family="monospace" font-size="8" font-weight="600" fill="#64677d" letter-spacing="1.1">01 / FORM</text>
+ </g>
+ <g filter="url(#ab-card-shadow)" transform="translate(305 84) rotate(15 70 75)">
+  <rect width="140" height="167" rx="15" fill="#fff"/>
+  <g clip-path="url(#ab-pink-cut)">
+   <rect x="9" y="9" width="122" height="132" fill="#ff9cb7"/>
+   <path d="M70 7a61 61 0 1 1 0 122 61 61 0 0 0 0-122Z" fill="#dc3684"/>
+   <path d="M70 7a61 61 0 1 0 0 122 61 61 0 0 0 0-122Z" fill="#ffcf6a"/>
+   <circle cx="71" cy="70" r="23" fill="#fff2db"/>
+  </g>
+  <text x="11" y="156" font-family="monospace" font-size="8" font-weight="600" fill="#64677d" letter-spacing="1.1">03 / COLOR</text>
+ </g>
+ <g filter="url(#ab-card-shadow)" transform="translate(161 33) rotate(-4 91 102)">
+  <rect width="182" height="207" rx="17" fill="#fff"/>
+  <g clip-path="url(#ab-shape-cut)">
+    <rect x="9" y="9" width="164" height="174" fill="#7253ef"/>
+    <rect x="9" y="9" width="164" height="174" fill="url(#ab-grid)"/>
+    <!-- one composition, boldly layered solid forms -->
+    <circle cx="91" cy="96" r="59" fill="#ffca58"/>
+    <path d="M91 24c5 44 27 67 70 72-43 5-65 27-70 71-5-44-26-66-70-71 44-5 65-28 70-72Z" fill="#ff7799"/>
+    <path d="M91 47c3 30 19 46 48 49-29 3-45 19-48 49-3-30-19-46-48-49 29-3 45-19 48-49Z" fill="#fff2d2"/>
+    <circle cx="91" cy="96" r="8" fill="#2e76f0"/>
+    <path d="M20 22h13m-13 0v13m142-13h-13m13 0v13M20 170h13m-13 0v-13m142 13h-13m13 0v-13" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <text x="11" y="196" font-family="monospace" font-size="8" font-weight="600" fill="#64677d" letter-spacing="1.1">02 / LIGHT</text>
+  <circle cx="163" cy="195" r="4" fill="#7253ef"/>
+ </g>
+ <!-- Color swatch floats above the studies to complete the palette. -->
+ <g filter="url(#ab-card-shadow)" transform="translate(137 253) rotate(-4 108 24)">
+  <rect width="218" height="45" rx="13" fill="#fff"/>
+  <rect x="10" y="10" width="25" height="25" rx="7" fill="#7253ef"/>
+  <rect x="40" y="10" width="25" height="25" rx="7" fill="#4298f6"/>
+  <rect x="70" y="10" width="25" height="25" rx="7" fill="#4bd7b1"/>
+  <rect x="100" y="10" width="25" height="25" rx="7" fill="#ffd15d"/>
+  <rect x="130" y="10" width="25" height="25" rx="7" fill="#ff8191"/>
+  <path d="M170 15h35m-35 7h27m-27 7h35" stroke="#bbc0cf" stroke-width="2" stroke-linecap="round"/>
+ </g>
+ <path d="M99 258c2 10 7 15 17 17-10 2-15 7-17 17-2-10-7-15-17-17 10-2 15-7 17-17Z" fill="#38bfb0"/>
+ <path d="M416 33c2 10 7 15 17 17-10 2-15 7-17 17-2-10-7-15-17-17 10-2 15-7 17-17Z" fill="#f291bd"/>
+</svg>
+</template>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

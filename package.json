@@ -1,0 +1,9 @@
+{
+  "name": "artbench-local-studio",
+  "version": "1.0.0",
+  "description": "Private, manual image-generation comparison workbench.",
+  "private": true,
+  "type": "module",
+  "scripts": {"test":"node --test tests/*.test.mjs"},
+  "engines":{"node":">=22"}
+}
