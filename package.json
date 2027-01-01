@@ -1,7 +1,7 @@
 {
   "name": "artbench-local-studio",
   "version": "1.0.0",
-  "description": "Private, manual image-generation comparison workbench.",
+  "description": "ArtBench · AI 生图评测室 | Browser-local blind review, image comparison and evidence-based evaluation reports",
   "private": true,
   "type": "module",
   "scripts": {"test":"node --test tests/*.test.mjs"},
