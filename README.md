@@ -1,5 +1,11 @@
 # ArtBench · AI 生图评测室
 
+[![ArtBench tests](https://github.com/OXWWXO/ArtBench/actions/workflows/test.yml/badge.svg)](https://github.com/OXWWXO/ArtBench/actions/workflows/test.yml)
+[![Publish ArtBench](https://github.com/OXWWXO/ArtBench/actions/workflows/pages.yml/badge.svg)](https://github.com/OXWWXO/ArtBench/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**[在线体验 ArtBench](https://oxwwxo.github.io/ArtBench/)** · 同系列评测工具：[LLM Bench](https://github.com/OXWWXO/llm-bench) · [CS408 RAG](https://github.com/OXWWXO/cs408-rag) · [全部项目 ↗](https://oxwwxo.github.io/)
+
 ArtBench 是面向个人创作者的人工盲评工作台。把 GPT Image、Nano Banana 或其他模型的结果手动放入同一个实验，先按画面评分，再揭晓来源。它不生成图片，不替你打分，也不需要 API Key、付费接口或安装模型。
 
 ## 运行

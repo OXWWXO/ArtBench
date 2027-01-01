@@ -1,0 +1,18 @@
+{
+  "name": "ArtBench · AI 生图评测室",
+  "short_name": "ArtBench",
+  "description": "浏览器本地 AI 生图人工盲评工作台：手动导入、匿名评分、对比检视与证据报告。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#6546de",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
