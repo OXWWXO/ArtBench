@@ -1,4 +1,4 @@
-# ArtBench · AI 生图评测室
+<h1 align="center"><a href="https://oxwwxo.github.io/ArtBench/"><img src="docs/cover.svg" width="100%" alt="ArtBench · AI 生图评测室"></a></h1>
 
 [![ArtBench tests](https://github.com/OXWWXO/ArtBench/actions/workflows/test.yml/badge.svg)](https://github.com/OXWWXO/ArtBench/actions/workflows/test.yml)
 [![Publish ArtBench](https://github.com/OXWWXO/ArtBench/actions/workflows/pages.yml/badge.svg)](https://github.com/OXWWXO/ArtBench/actions/workflows/pages.yml)
