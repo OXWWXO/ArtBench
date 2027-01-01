@@ -1,6 +1,6 @@
 {
   "name": "artbench-local-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "ArtBench · AI 生图评测室 | Browser-local blind review, image comparison and evidence-based evaluation reports",
   "private": true,
   "type": "module",

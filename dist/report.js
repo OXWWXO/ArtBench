@@ -1,3 +1,4 @@
+import {jury} from './jury.js';
 import { DIMENSIONS } from './store.js';
 
 // Reports are projections, never raw project dumps. A blind report must not be
@@ -239,6 +240,28 @@ function render(container,ctx) {
     push(d,g,chart(m.dimensions));models.append(d);
   });
   root.append(models);
+  if(r.revealed){
+    const panel=node('section','abr-panel'), input=node('input'), area=node('div');
+    input.type='file';input.multiple=true;input.accept='.json';
+    panel.append(heading('PANEL / 多人评分','按任务汇总模型表现','选择全部已揭晓 JSON，每位评委每个任务一份。同标题与提示词归为一组，模型和作品名需一致。请自行去重。'),input,area);
+    input.onchange=async()=>{
+      area.replaceChildren();
+      try{
+        const files=[...input.files];
+        if(files.length>40||files.reduce((n,f)=>n+f.size,0)>12000000)throw Error();
+        const groups=jury(await Promise.all(files.map(async f=>JSON.parse(await f.text()))));
+        for(const g of groups){
+          area.append(node('h3','',g.task+' · '+g.judges+' 人 · 两两差 ≤1 分比例 '+(g.agreement==null?'—':(g.agreement*100).toFixed(1)+'%')));
+          for(const row of g.rows){
+            area.append(node('p','',row.model+' · 均分 '+fixed(row.mean)+' · 名次 95% 区间 '+(row.interval?.join('–')||'需多人')),
+              radar(dims().map((d,i)=>({...d,mean:row.axes[i],n:g.judges}))));
+          }
+        }
+        area.append(node('p','','按评委整组重采样 500 次，区间仅描述本批评委的不确定性。少量评委时不宜外推。'));
+      }catch{area.textContent='请检查文件大小、揭晓状态、完整六项分数及同一任务的作品名称与模型。'}
+    };
+    root.append(panel);
+  }
   const exp=node('section','abr-panel');exp.append(heading('04 / EXPORT','带走本次报告',r.revealed?'HTML 含作品预览；CSV 保存逐件评分，JSON 保存汇总、提示词与评语。分享前请检查内容。':'导出仅包含匿名代号及评分，不包含图像、模型名称、提示词或评语。'));
   const actions=node('div','abr-actions');
   let thumbs;

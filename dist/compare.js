@@ -179,6 +179,27 @@ export function mount(container, ctx) {
     help = div('p','ab-cmp-help',mode==='wipe' ? '拖动分界线或下方滑杆查看差异。聚焦滑杆后，方向键可微调。' : '画布快捷键：＋／− 缩放，方向键平移，0 复位。');
     lower.append(help); applyView();
   }
+  if(count>1 && !revealed && project.blindOrder?.length===count){
+    const key='artbench:duel:'+JSON.stringify([project.id,project.blindOrder]);
+    const score=div('span','ab-cmp-help');
+    const vote=value=>{
+      try {
+        const votes=JSON.parse(localStorage.getItem(key)||'[]');
+        if(value==='undo')votes.pop();
+        else if(value!==null)votes.push([...pair,value]);
+        if(value!==null)localStorage.setItem(key,JSON.stringify(votes));
+        const elo=samples.map(()=>1500);
+        for(const [a,b,v] of votes){
+          const delta=24*(v-1/(1+10**((elo[b]-elo[a])/400)));
+          elo[a]+=delta;elo[b]-=delta;
+        }
+        score.textContent=votes.length+' 轮 · Elo  '+elo.map((v,i)=>label(i)+' '+Math.round(v)).join(' / ');
+      }catch{score.textContent='本地投票存储不可用';}
+    };
+    const panel=div('section','ab-cmp-intro');
+    panel.append(button('左侧更好',()=>vote(1)),button('平局',()=>vote(.5)),button('右侧更好',()=>vote(0)),button('撤销一票',()=>vote('undo')),score);
+    root.append(panel);vote(null);
+  }
   let drag = null;
   function beginDrag(e) {
     if (e.button !== 0 || drag) return;
