@@ -20,10 +20,7 @@ ArtBench 是面向个人创作者的人工盲评工作台。把 GPT Image、Nano
 
 ### 实现与演进
 
-```mermaid
-flowchart LR
-匿名素材 --> 对照投票 --> Elo积分\n匿名素材 --> 六维评分 --> 揭晓报告 --> 多人统计
-```
+![匿名素材 → 对照投票 → Elo 积分；匿名素材 → 六维评分 → 揭晓报告 → 多人统计](docs/architecture.svg)
 
 [更新日志](CHANGELOG.md) · [版本发布](https://github.com/OXWWXO/ArtBench/releases) · [全部作品](https://oxwwxo.github.io/)
 

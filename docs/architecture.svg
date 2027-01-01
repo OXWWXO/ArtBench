@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 180" width="756" height="180" role="img" aria-labelledby="title">
+  <title id="title">匿名素材 → 对照投票 → Elo 积分；匿名素材 → 六维评分 → 揭晓报告 → 多人统计</title>
+  <rect width="756" height="180" rx="14" fill="#f4f7fa"/>
+  <g fill="none" stroke="#594093" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M168 90 H185.5 V48 H203 m-6 -5 6 5 -6 5"/>
+    <path d="M356 48 H373.5 V48 H391 m-6 -5 6 5 -6 5"/>
+    <path d="M168 90 H185.5 V132 H203 m-6 -5 6 5 -6 5"/>
+    <path d="M356 132 H373.5 V132 H391 m-6 -5 6 5 -6 5"/>
+    <path d="M544 132 H561.5 V132 H579 m-6 -5 6 5 -6 5"/>
+  </g>
+  <g font-family="system-ui, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" font-size="18" text-anchor="middle">
+    <rect x="20" y="61" width="148" height="58" rx="9" stroke="#594093" fill="white"/>
+    <text x="94" y="96" fill="#173145">匿名素材</text>
+    <rect x="208" y="19" width="148" height="58" rx="9" stroke="#594093" fill="white"/>
+    <text x="282" y="54" fill="#173145">对照投票</text>
+    <rect x="396" y="19" width="148" height="58" rx="9" stroke="#594093" fill="#594093"/>
+    <text x="470" y="54" fill="white">Elo 积分</text>
+    <rect x="208" y="103" width="148" height="58" rx="9" stroke="#594093" fill="white"/>
+    <text x="282" y="138" fill="#173145">六维评分</text>
+    <rect x="396" y="103" width="148" height="58" rx="9" stroke="#594093" fill="white"/>
+    <text x="470" y="138" fill="#173145">揭晓报告</text>
+    <rect x="584" y="103" width="148" height="58" rx="9" stroke="#594093" fill="#594093"/>
+    <text x="658" y="138" fill="white">多人统计</text>
+  </g>
+</svg>
